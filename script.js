@@ -1,8 +1,6 @@
 // ===== BUGTRACE SCRIPT v2.0 =====
 // AI-Powered Bug Detection with Code + URL Scanning
-// NOTE: Replace with your actual NVIDIA API key from https://build.nvidia.com
-
-const NVIDIA_API_KEY = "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"; // 🔑 Paste your key here
+// API key is stored server-side in /api/scan.js (no CORS issues!)
 
 // ===== SAMPLE CODES =====
 const samples = {
@@ -324,9 +322,6 @@ async function fetchURLContent(url) {
 
 // ===== AI ANALYSIS - CODE =====
 async function analyzeWithAI(code, language, type) {
-  if (!NVIDIA_API_KEY || NVIDIA_API_KEY.includes("YOUR_")) {
-    throw new Error("NVIDIA_API_KEY is not defined. Set your API key in script.js");
-  }
 
   const prompt = `You are a senior security researcher and code auditor. Analyze the following ${language !== "auto" ? language : ""} code for bugs, vulnerabilities, and issues.
 
@@ -354,9 +349,6 @@ ${code}
 
 // ===== AI ANALYSIS - URL =====
 async function analyzeURLWithAI(url, sourceCode, options) {
-  if (!NVIDIA_API_KEY || NVIDIA_API_KEY.includes("YOUR_")) {
-    throw new Error("NVIDIA_API_KEY is not defined. Set your API key in script.js");
-  }
 
   let scanFocus = [];
   if (options.scanHTML) scanFocus.push("HTML structure, forms, inputs, iframes, insecure links");
@@ -387,39 +379,27 @@ ${sourceCode}
   return await callNvidiaAPI(prompt);
 }
 
-// ===== NVIDIA API CALL =====
+// ===== API CALL (via serverless proxy) =====
 async function callNvidiaAPI(prompt) {
-  const response = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
+  const response = await fetch("/api/scan", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${NVIDIA_API_KEY}`
+      "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      model: "meta/llama-3.1-405b-instruct",
-      messages: [
-        {
-          role: "system",
-          content: "You are a code security analyzer. You ONLY output valid JSON arrays. No markdown, no backticks, no explanatory text. Just the JSON array."
-        },
-        {
-          role: "user",
-          content: prompt
-        }
-      ],
-      temperature: 0.2,
-      max_tokens: 4096
+      prompt: prompt,
+      systemPrompt: "You are a code security analyzer. You ONLY output valid JSON arrays. No markdown, no backticks, no explanatory text. Just the JSON array."
     })
   });
 
   if (!response.ok) {
-    const errText = await response.text();
+    const errData = await response.json().catch(() => ({ error: "Unknown error" }));
     if (response.status === 401) {
       throw new Error("Invalid API key. Please check your NVIDIA API key.");
     } else if (response.status === 429) {
       throw new Error("Rate limit exceeded. Please wait a moment and try again.");
     }
-    throw new Error(`API error (${response.status}): ${errText}`);
+    throw new Error(errData.error || `API error (${response.status})`);
   }
 
   const data = await response.json();
