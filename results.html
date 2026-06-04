@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BugTrace — Results</title>
+  <meta name="description" content="View your BugTrace scan results — detailed bug reports with severity levels and fix suggestions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🔍</div>
+      <span class="logo-text">BugTrace</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="scanner.html">Scanner</a>
+      <a href="results.html" class="active">Results</a>
+    </div>
+    <a href="scanner.html" class="btn-nav-cta">Try Free →</a>
+  </nav>
+
+  <section class="results-section">
+    <div class="results-header">
+      <h1>Scan <span class="accent">Results</span></h1>
+      <div class="results-actions">
+        <a href="scanner.html" class="btn-secondary" id="newScanBtn">← New Scan</a>
+        <button class="btn-secondary" onclick="exportResults()" id="exportBtn">📄 Export</button>
+      </div>
+    </div>
+
+    <!-- SCAN INFO BAR -->
+    <div class="scan-info-bar" id="scanInfoBar" style="display:none;">
+      <div class="scan-info-item">
+        <span class="scan-info-label">Type:</span>
+        <span class="scan-info-value" id="scanType">Code Scan</span>
+      </div>
+      <div class="scan-info-item">
+        <span class="scan-info-label">Language:</span>
+        <span class="scan-info-value" id="scanLang">Auto</span>
+      </div>
+      <div class="scan-info-item">
+        <span class="scan-info-label">Scanned:</span>
+        <span class="scan-info-value" id="scanDate">-</span>
+      </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="summary-grid" id="summaryGrid" style="display:none;">
+      <div class="summary-card critical-card">
+        <div class="s-number" id="criticalCount" style="color:var(--red)">0</div>
+        <div class="s-label">Critical</div>
+      </div>
+      <div class="summary-card warning-card">
+        <div class="s-number" id="warningCount" style="color:var(--yellow)">0</div>
+        <div class="s-label">Warnings</div>
+      </div>
+      <div class="summary-card info-card">
+        <div class="s-number" id="infoCount" style="color:var(--cyan)">0</div>
+        <div class="s-label">Info</div>
+      </div>
+      <div class="summary-card time-card">
+        <div class="s-number" id="scanTime" style="color:var(--purple)">0s</div>
+        <div class="s-label">Scan Time</div>
+      </div>
+    </div>
+
+    <!-- BUG RESULTS -->
+    <div class="results-list" id="resultsList"></div>
+
+    <!-- NO RESULTS -->
+    <div class="no-results" id="noResults">
+      <div class="no-results-icon">🔍</div>
+      <p>No scan results yet.</p>
+      <a href="scanner.html" class="btn-primary">Start a Scan →</a>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="history-section">
+      <h2>📋 Scan History</h2>
+      <div class="history-table" id="historyTable">
+        <div class="no-history" id="noHistory">No previous scans yet.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 BugTrace by Kartik | <a href="https://kartikchunkcyber.online">kartikchunkcyber.online</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

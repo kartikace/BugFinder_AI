@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BugTrace — Scanner</title>
+  <meta name="description" content="Scan your code or website URL for bugs, vulnerabilities, and security issues with BugTrace AI scanner.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🔍</div>
+      <span class="logo-text">BugTrace</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="scanner.html" class="active">Scanner</a>
+      <a href="results.html">Results</a>
+    </div>
+    <a href="scanner.html" class="btn-nav-cta">Try Free →</a>
+  </nav>
+
+  <section class="scanner-section">
+    <div class="scanner-header">
+      <div class="badge"><span class="dot"></span> Scanner Active</div>
+      <h1>Scan Your <span class="accent">Target</span></h1>
+      <p>Paste code or a URL — BugTrace AI will find vulnerabilities and suggest fixes</p>
+    </div>
+
+    <!-- MODE TOGGLE -->
+    <div class="mode-toggle" id="modeToggle">
+      <button class="mode-btn active" data-mode="code" id="modeCodeBtn">
+        <span class="mode-icon">💻</span> Scan Code
+      </button>
+      <button class="mode-btn" data-mode="url" id="modeUrlBtn">
+        <span class="mode-icon">🌐</span> Scan URL
+      </button>
+    </div>
+
+    <!-- CODE SCANNER -->
+    <div class="scanner-box" id="codeScannerBox">
+      <div class="scanner-controls">
+        <select id="language" class="lang-select">
+          <option value="auto">🌐 Auto Detect</option>
+          <option value="javascript">JavaScript</option>
+          <option value="python">Python</option>
+          <option value="java">Java</option>
+          <option value="cpp">C / C++</option>
+          <option value="php">PHP</option>
+          <option value="ruby">Ruby</option>
+          <option value="go">Go</option>
+          <option value="rust">Rust</option>
+          <option value="typescript">TypeScript</option>
+          <option value="csharp">C#</option>
+          <option value="swift">Swift</option>
+          <option value="kotlin">Kotlin</option>
+        </select>
+        <button class="btn-secondary btn-small" onclick="clearCode()" id="clearBtn">✕ Clear</button>
+      </div>
+
+      <textarea id="codeInput" class="code-input" placeholder="// Paste your code here...&#10;// Example:&#10;function login(user, pass) {&#10;  const q = &quot;SELECT * FROM users WHERE user='&quot; + user + &quot;'&quot;;&#10;  db.query(q);&#10;}"></textarea>
+
+      <button class="btn-primary scan-btn" id="scanBtn" onclick="scanCode()">
+        ⚡ Scan for Bugs →
+      </button>
+    </div>
+
+    <!-- URL SCANNER -->
+    <div class="scanner-box hidden" id="urlScannerBox">
+      <div class="url-input-wrapper">
+        <div class="url-icon">🔗</div>
+        <input type="url" id="urlInput" class="url-input" placeholder="https://example.com — Enter website URL to scan" />
+      </div>
+      <div class="url-options">
+        <label class="url-option">
+          <input type="checkbox" id="scanHTML" checked /> <span>HTML</span>
+        </label>
+        <label class="url-option">
+          <input type="checkbox" id="scanJS" checked /> <span>JavaScript</span>
+        </label>
+        <label class="url-option">
+          <input type="checkbox" id="scanHeaders" checked /> <span>Security Headers</span>
+        </label>
+      </div>
+      <button class="btn-primary scan-btn" id="urlScanBtn" onclick="scanURL()">
+        🌐 Scan URL for Bugs →
+      </button>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading hidden" id="loading">
+      <div class="spinner"></div>
+      <p id="loadingText">Analyzing your code with AI...</p>
+      <div class="loading-bar">
+        <div class="loading-bar-fill" id="loadingBarFill"></div>
+      </div>
+    </div>
+
+    <!-- SAMPLES -->
+    <div class="samples" id="samplesSection">
+      <div class="samples-title">Try a sample:</div>
+      <div class="samples-btns">
+        <button class="sample-btn" onclick="loadSample('sql')">SQL Injection</button>
+        <button class="sample-btn" onclick="loadSample('xss')">XSS Bug</button>
+        <button class="sample-btn" onclick="loadSample('null')">Null Error</button>
+        <button class="sample-btn" onclick="loadSample('memory')">Memory Leak</button>
+        <button class="sample-btn" onclick="loadSample('auth')">Auth Bypass</button>
+        <button class="sample-btn" onclick="loadSample('path')">Path Traversal</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 BugTrace by Kartik | <a href="https://kartikchunkcyber.online">kartikchunkcyber.online</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
