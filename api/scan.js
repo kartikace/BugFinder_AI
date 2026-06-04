@@ -1,4 +1,4 @@
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   // CORS headers
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -19,21 +19,20 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Prompt is required' });
     }
 
-    // API key — move to Vercel Environment Variables later
     const NVIDIA_API_KEY = process.env.NVIDIA_API_KEY || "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";
 
     const response = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${NVIDIA_API_KEY}`
+        "Authorization": "Bearer " + NVIDIA_API_KEY
       },
       body: JSON.stringify({
         model: "meta/llama-3.1-405b-instruct",
         messages: [
           {
             role: "system",
-            content: systemPrompt || "You are a code security analyzer. You ONLY output valid JSON arrays. No markdown, no backticks, no explanatory text. Just the JSON array."
+            content: systemPrompt || "You are a code security analyzer. You ONLY output valid JSON arrays."
           },
           {
             role: "user",
@@ -57,4 +56,4 @@ export default async function handler(req, res) {
     console.error("API Error:", error);
     return res.status(500).json({ error: error.message || "Internal server error" });
   }
-}
+};
